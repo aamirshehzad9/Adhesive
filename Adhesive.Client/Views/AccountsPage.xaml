@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Adhesive.Client.Views.AccountsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Accounts"
+    Padding="20">
+
+    <VerticalStackLayout Spacing="20">
+        <Label
+            FontSize="24"
+            FontAttributes="Bold"
+            Text="Chart of Accounts" />
+
+        <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+
+        <CollectionView ItemsSource="{Binding Accounts}" SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="15" CornerRadius="5" BorderColor="#E0E0E0" Margin="0,5">
+                        <VerticalStackLayout Spacing="5">
+                            <HorizontalStackLayout Spacing="10">
+                                <Label
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    Text="{Binding Code}"
+                                    WidthRequest="60" />
+                                <Label
+                                    FontSize="14"
+                                    Text="{Binding Name}" />
+                            </HorizontalStackLayout>
+                            <Label
+                                FontSize="12"
+                                TextColor="#666666"
+                                Text="{Binding Type}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button
+            Command="{Binding LoadAccountsCommand}"
+            Text="Refresh Accounts"
+            BackgroundColor="#2196F3" />
+    </VerticalStackLayout>
+
+</ContentPage>

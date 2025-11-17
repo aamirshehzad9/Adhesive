@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Adhesive.Client.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Dashboard"
+    Padding="20">
+
+    <RefreshView Command="{Binding LoadDataCommand}" IsRefreshing="{Binding IsLoading}">
+        <VerticalStackLayout Spacing="20">
+            <Label
+                FontSize="24"
+                FontAttributes="Bold"
+                Text="Dashboard" />
+
+            <VerticalStackLayout Spacing="15">
+                <Frame Padding="20" CornerRadius="10" BorderColor="#E0E0E0">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            Text="Customers" />
+                        <Label
+                            FontSize="32"
+                            FontAttributes="Bold"
+                            Text="{Binding CustomerCount}"
+                            TextColor="#2196F3" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Padding="20" CornerRadius="10" BorderColor="#E0E0E0">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            Text="Accounts" />
+                        <Label
+                            FontSize="32"
+                            FontAttributes="Bold"
+                            Text="{Binding AccountCount}"
+                            TextColor="#4CAF50" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Padding="20" CornerRadius="10" BorderColor="#E0E0E0">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            Text="Last Sync" />
+                        <Label
+                            FontSize="12"
+                            Text="{Binding LastSyncTime, StringFormat='{0:g}'}" />
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+
+            <Button
+                Command="{Binding LoadDataCommand}"
+                Text="Refresh"
+                BackgroundColor="#2196F3" />
+        </VerticalStackLayout>
+    </RefreshView>
+
+</ContentPage>

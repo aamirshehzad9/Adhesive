@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Adhesive.Client.Views.JournalEntryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Journal Entry"
+    Padding="20">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20">
+            <Label
+                FontSize="24"
+                FontAttributes="Bold"
+                Text="Create Journal Entry" />
+
+            <Frame Padding="10" CornerRadius="5" BorderColor="#4CAF50" HasShadow="False">
+                <Label
+                    FontSize="12"
+                    Text="{Binding IsOnline, StringFormat='Status: {0:Online;Offline}'}"
+                    TextColor="{Binding IsOnline, StringFormat='{0:Green;Red}'}" />
+            </Frame>
+
+            <VerticalStackLayout Spacing="10">
+                <Label FontSize="12" FontAttributes="Bold" Text="Journal Date" />
+                <DatePicker Date="{Binding JournalDate}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10">
+                <Label FontSize="12" FontAttributes="Bold" Text="Description" />
+                <Entry
+                    Placeholder="e.g., Test sale"
+                    Text="{Binding Description}"
+                    PlaceholderColor="#999999" />
+            </VerticalStackLayout>
+
+            <Label
+                FontSize="14"
+                FontAttributes="Bold"
+                Text="Journal Lines" />
+
+            <CollectionView ItemsSource="{Binding JournalLines}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" CornerRadius="5" BorderColor="#E0E0E0" Margin="0,5">
+                            <VerticalStackLayout Spacing="8">
+                                <Label FontSize="11" FontAttributes="Bold" Text="Account Code" />
+                                <Entry
+                                    Placeholder="e.g., 1000"
+                                    Text="{Binding AccountCode}"
+                                    PlaceholderColor="#999999" />
+
+                                <HorizontalStackLayout Spacing="10">
+                                    <VerticalStackLayout Spacing="5" HorizontalOptions="FillAndExpand">
+                                        <Label FontSize="11" FontAttributes="Bold" Text="Debit" />
+                                        <Entry
+                                            Placeholder="0"
+                                            Text="{Binding Debit}"
+                                            Keyboard="Numeric"
+                                            PlaceholderColor="#999999" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Spacing="5" HorizontalOptions="FillAndExpand">
+                                        <Label FontSize="11" FontAttributes="Bold" Text="Credit" />
+                                        <Entry
+                                            Placeholder="0"
+                                            Text="{Binding Credit}"
+                                            Keyboard="Numeric"
+                                            PlaceholderColor="#999999" />
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <Label FontSize="11" FontAttributes="Bold" Text="Narration" />
+                                <Entry
+                                    Placeholder="Optional note"
+                                    Text="{Binding Narration}"
+                                    PlaceholderColor="#999999" />
+
+                                <Button
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveLineCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Text="Remove"
+                                    BackgroundColor="#F44336"
+                                    FontSize="12" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <HorizontalStackLayout Spacing="10">
+                <Button
+                    Command="{Binding AddLineCommand}"
+                    Text="Add Line"
+                    BackgroundColor="#4CAF50"
+                    HorizontalOptions="FillAndExpand" />
+                <Button
+                    Command="{Binding SaveCommand}"
+                    Text="Save Journal"
+                    BackgroundColor="#2196F3"
+                    HorizontalOptions="FillAndExpand" />
+            </HorizontalStackLayout>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

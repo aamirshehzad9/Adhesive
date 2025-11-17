@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Adhesive.Client.Views.CustomersPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Customers"
+    Padding="20">
+
+    <VerticalStackLayout Spacing="20">
+        <Label
+            FontSize="24"
+            FontAttributes="Bold"
+            Text="Customers" />
+
+        <SearchBar
+            Placeholder="Search name or city..."
+            Text="{Binding SearchText}" />
+
+        <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+
+        <CollectionView ItemsSource="{Binding Customers}" SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="15" CornerRadius="5" BorderColor="#E0E0E0" Margin="0,5">
+                        <VerticalStackLayout Spacing="5">
+                            <Label
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                Text="{Binding Name}" />
+                            <Label
+                                FontSize="12"
+                                TextColor="#666666"
+                                Text="{Binding City}" />
+                            <Label
+                                FontSize="10"
+                                TextColor="#999999"
+                                Text="{Binding Id, StringFormat='ID: {0}'}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button
+            Command="{Binding LoadCustomersCommand}"
+            Text="Refresh Customers"
+            BackgroundColor="#2196F3" />
+    </VerticalStackLayout>
+
+</ContentPage>
